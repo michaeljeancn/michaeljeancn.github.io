@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light dark" />
+<title>更新日志 · 米糕的免费信息小站</title>
+<meta name="description" content="米糕的免费信息小站的页面与规则调整记录：收录规则、分类层级、筛选交互、页面结构的每一次改动。" />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="alternate" type="application/rss+xml" title="米糕的免费信息小站 · 免费资源更新" href="https://michaeljeancn.github.io/feed.xml" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+  {"@type":"WebSite","@id":"https://michaeljeancn.github.io/#website","url":"https://michaeljeancn.github.io/","name":"米糕的免费信息小站","inLanguage":"zh-CN","description":"为有声书、广播剧与影视配音从业者整理的正版免费插件、音源与限免情报。","publisher":{"@id":"https://michaeljeancn.github.io/#studio"}},
+  {"@type":"CollectionPage","@id":"https://michaeljeancn.github.io/changelog.html#page","url":"https://michaeljeancn.github.io/changelog.html","name":"更新日志 · 米糕的免费信息小站","description":"页面与规则调整的完整记录。","inLanguage":"zh-CN","isPartOf":{"@id":"https://michaeljeancn.github.io/#website"}},
+  {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"免费资源库","item":"https://michaeljeancn.github.io/"},{"@type":"ListItem","position":2,"name":"更新日志","item":"https://michaeljeancn.github.io/changelog.html"}]}
+]}
+</script>
+<style>
+  :root {
+    --bg:#f4f6fc; --bg-grad1:#eef2ff; --bg-grad2:#f8f5ff;
+    --card:#ffffff; --card-soft:#f7f8fe;
+    --text:#161a27; --text-2:#3c4560; --muted:#6f7891;
+    --border:#e4e8f4; --border-strong:#d3d9ec;
+    --accent:#4f63ff; --accent-2:#8b5cf6; --accent-soft:rgba(79,99,255,.10);
+    /* 橙色 = 「我自己的东西」：米稿、我的作品、更新日志。信息栏目仍用蓝色。 */
+    --mg:#c9541f; --mg-soft:rgba(201,84,31,.09);
+    --shadow-sm:0 1px 2px rgba(23,32,70,.05);
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    --bg:#0a0d17; --bg-grad1:#0e1426; --bg-grad2:#120e22;
+    --card:#141a2b; --card-soft:#1a2135;
+    --text:#e9ecf7; --text-2:#c2c9dd; --muted:#8e98b2;
+    --border:#232a40; --border-strong:#2f3855;
+    --accent:#8090ff; --accent-2:#b79cff; --accent-soft:rgba(128,144,255,.14);
+    --mg:#f08a4e; --mg-soft:rgba(240,138,78,.13);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+    color-scheme: dark;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; }
+  body {
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1200px 600px at 12% -10%, var(--bg-grad1), transparent 60%),
+               radial-gradient(1000px 500px at 88% 0%, var(--bg-grad2), transparent 55%),
+               var(--bg);
+    color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased;
+    min-height:100vh; transition:background .25s ease, color .25s ease;
+  }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 20px; }
+
+  /* ---------- Site nav (与其它页保持一致) ---------- */
+  .siteNav { background:var(--card); border-bottom:1px solid var(--border); position:relative; z-index:60; }
+  .siteNavInner { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:54px; flex-wrap:wrap; }
+  .siteNavBrand { display:flex; align-items:center; gap:9px; color:var(--text); text-decoration:none; font-size:14px; font-weight:600; min-width:0; }
+  .siteNavBrand img { width:26px; height:26px; object-fit:contain; display:block; }
+  .siteNavBrand .navLogoOnDark { display:none; }
+  [data-theme="dark"] .siteNavBrand .navLogoOnLight { display:none; }
+  [data-theme="dark"] .siteNavBrand .navLogoOnDark { display:block; }
+  .siteNavLinks { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+  .siteNavLinks a { padding:6px 12px; border-radius:9px; font-size:13px; color:var(--text-2); text-decoration:none; transition:background .18s ease, color .18s ease; }
+  .siteNavLinks a:hover { background:var(--accent-soft); color:var(--accent); }
+  .siteNavLinks a.active { background:var(--mg-soft); color:var(--mg); }
+  .navTheme {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:999px; cursor:pointer;
+    border:1px solid var(--border-strong); background:var(--card-soft); color:var(--text-2); font-size:14px;
+  }
+  .navTheme:hover { color:var(--accent); border-color:var(--accent); }
+  @media (max-width:520px) {
+    .siteNavInner { min-height:auto; padding-top:10px; padding-bottom:10px; }
+    .siteNavBrand { font-size:13px; }
+    .siteNavLinks a { padding:5px 9px; font-size:12px; }
+  }
+
+  /* ---------- Changelog page ---------- */
+  .logMain { max-width:860px; padding:30px 20px 60px; }
+  .logHead { margin-bottom:20px; }
+  .logHead h1 { margin:0 0 6px; font-size:24px; letter-spacing:.3px; }
+  .logHead p { margin:0; font-size:13px; color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 22px; margin-bottom:16px; box-shadow:var(--shadow-sm); }
+  .card h2 { margin:0 0 12px; font-size:16px; font-weight:600; }
+  .card p, .card li { font-size:13.5px; color:var(--text-2); }
+  .card p { margin:0 0 10px; }
+  .card p:last-child { margin-bottom:0; }
+  .card a { color:var(--accent); }
+  .logMeta { font-size:12.5px; color:var(--muted); margin:0 0 14px !important; padding-bottom:12px; border-bottom:1px solid var(--border); }
+  .logMeta b { color:var(--mg); font-variant-numeric:tabular-nums; }
+  .card ul.log { list-style:none; padding:0; margin:0; }
+  .card ul.log li { display:flex; gap:12px; margin-bottom:10px; font-size:13px; }
+  .card ul.log li:last-child { margin-bottom:0; }
+  .card ul.log time { flex:0 0 44px; color:var(--mg); font-variant-numeric:tabular-nums; font-weight:600; }
+  .card ul.log span { flex:1 1 auto; min-width:0; }
+  .siteFoot { margin-top:26px; font-size:12px; color:var(--muted); }
+  .siteFoot a { color:var(--accent); }
+</style>
+<script>
+  (function(){
+    var t=null; try{ t=localStorage.getItem('fah-theme'); }catch(e){}
+    if(!t && window.matchMedia) t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+    document.documentElement.setAttribute('data-theme', t||'light');
+  })();
+</script>
+</head>
+<body>
+<nav class="siteNav" aria-label="主导航">
+  <div class="wrap siteNavInner">
+    <a class="siteNavBrand" href="index.html">
+      <img class="navLogoOnLight" src="assets/logo-dark.png" alt="" />
+      <img class="navLogoOnDark" src="assets/logo-light.png" alt="" aria-hidden="true" />
+      <span>米糕的免费信息小站</span>
+    </a>
+    <div class="siteNavLinks">
+      <a href="index.html">免费资源库</a>
+      <a href="migao.html">米稿</a>
+      <a href="topics.html">精选专题</a>
+      <a href="works.html">我的作品</a>
+      <a href="about.html">关于</a>
+      <a href="changelog.html" class="active">更新日志</a>
+      <button class="navTheme" id="navTheme" type="button" title="切换亮色 / 暗色" aria-label="切换亮色 / 暗色">◐</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap logMain">
+  <header class="logHead">
+    <h1>更新日志</h1>
+    <p>数据每日 18:00 自动重算并发布，这里只记页面与规则的调整。</p>
+  </header>
+
+  <section class="card" id="changelog">
+    <h2>全部记录</h2>
+    <p class="logMeta">共 <b data-changelog-count>27</b> 条，按时间倒序。<a href="about.html">回「关于」</a></p>
+    <ul class="log">
+      <li><time datetime="2026-12-10">12-10</time><span>米稿下载区的备用通道由百度网盘换成夸克网盘（原百度容量已满），页面按钮直接指向分享链接。主通道仍是 GitHub Releases，两条通道内容一致。</span></li>
+      <li><time datetime="2026-12-08">12-08</time><span>米稿页换成了真实截图：一张是 Word 里原样打开的画本成品（保留完整窗口、功能区与编辑标记，能看出是真实文档而不是示意图），一张是应用内「角色确认」页；两张都可点开看原尺寸。同时把下载区的百度网盘按钮从占位链接改成邮件索取——分享链接还在整理，先留一条真能用的路，链接到位后直接替换。</span></li>
+      <li><time datetime="2026-12-08">12-08</time><span>更新日志独立成页：原来的日志都挤在「关于」里，现在单开一页放全部记录，「关于」只留最近 5 条并链到这里，导航里的「更新日志」直接指向新页。以后加日志只改这一页，构建时会自动同步「关于」的那 5 条，不会出现两处不一致。</span></li>
+      <li><time datetime="2026-12-08">12-08</time><span>新增「米稿」独立页面，导航里排在「免费资源库」之后。米稿是把长篇书稿转成录制用画本的 Windows 桌面工具，这个页面只做介绍与下载指路：成品样张、书稿不出本机的说明、三种跑法（米稿卡密 / 自有 API Key / 本地小模型）、五步流程，下载走 GitHub Releases 与百度网盘两条通道，卡密需联系获取。它不进资源卡片流——这里每一格都是能领能下的资源，桌面程序混进去会让筛选和分类两套逻辑都失效。</span></li>
+      <li><time datetime="2026-12-08">12-08</time><span>规则调整：米稿页上的版本号不再手写，改为每日构建时从米稿源码的版本文件读取后注入（含顶部徽章、正文与结构化数据），「测试版 / 正式版」按同名 Release 自动判定。这样米稿升级后本站不会继续挂着旧版本号。</span></li>
+      <li><time datetime="2026-12-07">12-07</time><span>筛选修正：「支持系统」下拉里的数量改为跟随当前标签页与其它筛选条件实时联动——在「限时免费」下只数限免条目，在「永久免费」下只数永久免费条目，选了类别、厂商或搜索词后也随之变化；数量为 0 的系统显示为灰色且不可选择。统计时跳过系统自身，所以选中某个系统后其它系统的数字不会全部归零。</span></li>
+      <li><time datetime="2026-12-07">12-07</time><span>新增用户反馈：卡片和详情里都有「⚑ 反馈」按钮，发现资源已过期、不是免费、价格或链接不对、分类不对时，点选问题类型并补一句话即可提交。反馈由站点后台统一查看处理，不需要注册登录。</span></li>
+      <li><time datetime="2026-12-03">12-03</time><span>收录规则修正：有「免费基础版」的产品（freemium）按永久免费收录——文章里的「优惠截至 X 月 X 日」多半说的是付费套装折扣，不代表免费版到期。这类条目的价格标签会写成「免费（仅基础版）」，并在说明里注明完整版／套装需另外付费，避免误以为是完整版白给。</span></li>
+      <li><time datetime="2026-12-03">12-03</time><span>收录规则修正：「买即送」识别补全冠词变体（FREE with a purchase / with your purchase / with the purchase of / free when you buy）。此前只认 with any purchase，SoundMorph 的 Spark 2 音色库（需在店内任意下单才送）被当成限免收录，现已整条剔除——需先付费才能拿到的东西不算免费福利。</span></li>
+      <li><time datetime="2026-11-29">11-29</time><span>过期判定修正：「X 月 X 日前后上线」这类发布日期不再被当成截止日；MIDIFAN「福利：…免费送出…」按永久免费处理。AudioKit Super 909 鼓机此前被误判为 9 月 9 日截止，现确认永久免费并归入「永久免费」。</span></li>
+      <li><time datetime="2026-11-26">11-26</time><span>分类调整：取消「插件」这个笼统大类，上游只标了「插件」的条目按实际用途归位——自带陶笛音色的琶音器 Grasswhistle 进「虚拟乐器」，MIDI 表情插件进「工具 › MIDI/作曲辅助」，一键采样插件进「采样器」，削波、滤波音序类进「效果器」（响度控制 / 频段控制）。</span></li>
+      <li><time datetime="2026-11-26">11-26</time><span>分类调整：「宿主」大类别名改为「宿主 / DAW」，与英文叫法对齐；Audacity 从「编辑器」改归「宿主」——它支持多轨编辑、加载插件做效果处理并渲染导出，本质是 DAW，不只是音频编辑器。</span></li>
+      <li><time datetime="2026-11-26">11-26</time><span>分类修正：键盘下新增「电钢琴」一级细分（Rhodes、Wurlitzer、Clavinet、CP-70/80、电钢音源等），不再混在「钢琴」里；原「电钢琴 / 风琴」拆分，风琴单独成类（Hammond、管风琴等）。</span></li>
+      <li><time datetime="2026-11-26">11-26</time><span>分类层级：原先与「采样包」并列的「预设」「循环 / 节奏」「音效」三类并入采样包，成为它的子分类（预设包归「音色 / 素材合集」，Loop 归「循环 / 节奏素材」，音效归「音效 / 环境 / 影视」），类别下拉不再出现这几条只有个位数条目的伪大类。</span></li>
+      <li><time datetime="2026-11-26">11-26</time><span>订阅：RSS 改用公开地址（<a href="https://michaeljeancn.github.io/feed.xml">michaeljeancn.github.io/feed.xml</a>），不再需要访问口令，可直接分享；站内各处订阅入口同步指向它。</span></li>
+      <li><time datetime="2026-11-26">11-26</time><span>过期判定：人工复核确认已结束的限免活动（如 UJAM UFX Distort，已于 11-01 结束）登记在案，直接按过期隐藏，不再反复出现在待复核提示里。</span></li>
+      <li><time datetime="2026-11-26">11-26</time><span>筛选优化：选中厂商 / 作者后直接显示在搜索框里（带清空的 ×），列表只保留已筛选出的结果，首字母条只亮「全部」和它所属的字母；点「全部厂商 / 作者」、字母条上的「全部」或搜索框里的 × 都能清除筛选，面板保持打开。</span></li>
+      <li><time datetime="2026-11-26">11-26</time><span>首字母规则：字母开头的按该字母；汉字开头带罗马字的按罗马字（如「平野 DAISUKE」归 D）；纯汉字按拼音首字母（如「潤」归 R）；数字与符号归入「#」。</span></li>
+      <li><time datetime="2026-11-26">11-26</time><span>筛选优化：厂商 / 作者下拉新增 A–Z 首字母筛选条（2600+ 个厂商可先点字母收窄，再配合搜索框叠加筛选；再点一次或点「全部」取消）。</span></li>
+      <li><time datetime="2026-11-26">11-26</time><span>交互优化：搜索框新增清空按钮（小叉），仅在框内有文字时出现，点击即清空并回到输入框。</span></li>
+      <li><time datetime="2026-11-25">11-25</time><span>修复布局：关闭「即将到期提醒」后，搜索与筛选区不再压住头部与内容区的分界线。</span></li>
+      <li><time datetime="2026-11-25">11-25</time><span>去重规则：中英文同款内容合并为一条，标题 / 正文 / 图片优先保留中文，缺失信息（如截止日期）从英文补齐。</span></li>
+      <li><time datetime="2026-11-10">11-10</time><span>分类调整：「工具」按用途收不参与声音处理的辅助软件；纯工具不再被误归到效果器的处理子类。</span></li>
+      <li><time datetime="2026-11-09">11-09</time><span>专题改用构建期精简索引（首载 11.2 MB → 55 KB），新增 RSS 订阅与结构化数据。</span></li>
+      <li><time datetime="2026-11-09">11-09</time><span>新增「精选专题」，更新简报由每日构建自动生成。</span></li>
+      <li><time datetime="2026-11-09">11-09</time><span>新增「关于」「我的作品」页面，导航统一。</span></li>
+      <li><time datetime="2026-11-08">11-08</time><span>分类调整：国风独立成类，民谣并入世界 / 民族。</span></li>
+    </ul>
+  </section>
+
+  <footer class="siteFoot">米糕声音坊 · 米糕的免费信息小站 · 数据每日自动更新 · <a href="https://michaeljeancn.github.io/feed.xml">RSS 订阅</a> · <a href="about.html">关于本站</a> · <a href="index.html">返回资源库</a></footer>
+</main>
+
+<script>
+  (function(){
+    var root=document.documentElement, btn=document.getElementById('navTheme');
+    if(btn) btn.addEventListener('click',function(){
+      var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      root.setAttribute('data-theme',next);
+      try{ localStorage.setItem('fah-theme',next); }catch(e){}
+    });
+  })();
+</script>
+</body>
+</html>

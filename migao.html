@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light dark" />
+<title>米稿 · 文稿工作台 · 米糕的免费信息小站</title>
+<meta name="description" content="把长篇书稿变成能直接开录的画本。书稿全程留在本地，要不要连云端由你决定。免费开源，支持本地模型。" />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="alternate" type="application/rss+xml" title="米糕的免费信息小站 · 免费资源更新" href="https://michaeljeancn.github.io/feed.xml" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+  {"@type":"WebSite","@id":"https://michaeljeancn.github.io/#website","url":"https://michaeljeancn.github.io/","name":"米糕的免费信息小站","inLanguage":"zh-CN","description":"为有声书、广播剧与影视配音从业者整理的正版免费插件、音源与限免情报。","publisher":{"@id":"https://michaeljeancn.github.io/#studio"}},
+  {"@type":"Organization","@id":"https://michaeljeancn.github.io/#studio","name":"米糕声音坊","url":"https://michaeljeancn.github.io/","description":"米糕的个人工作室，做有声书 / 有声剧、广播剧以及影视配音的录音与制作，也包括教学。","email":"michaeljeancn@outlook.com","logo":{"@type":"ImageObject","url":"https://michaeljeancn.github.io/assets/logo-dark.png"},"contactPoint":{"@type":"ContactPoint","contactType":"general","email":"michaeljeancn@outlook.com","availableLanguage":"zh-CN"},"sameAs":["https://www.ximalaya.com/zhubo/45392328","https://www.kuwo.cn/singer_detail/8193913/album","https://www.lanrentingshu.com/anchor/1126508044","https://www.qidian.com/audiobook/31643285107875401/","https://music.163.com/#/user/home?id=3826362280","https://space.bilibili.com/81259795"]}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+  {"@type":"SoftwareApplication","@id":"https://michaeljeancn.github.io/migao.html#app","name":"米稿 · 文稿工作台","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 / 11","softwareVersion":"0.9.7","description":"把长篇书稿转成录制用画本：逐句标注说话人、演员与性别，段落给出音效提示与配乐建议，并输出画本、音效标注稿与角色表三份成品。书稿默认留在本地。","inLanguage":"zh-CN","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@id":"https://michaeljeancn.github.io/#studio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}},
+  {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"免费资源库","item":"https://michaeljeancn.github.io/"},{"@type":"ListItem","position":2,"name":"米稿","item":"https://michaeljeancn.github.io/migao.html"}]}
+]}
+</script>
+<style>
+  :root {
+    --bg:#f4f6fc; --bg-grad1:#eef2ff; --bg-grad2:#f8f5ff;
+    --card:#ffffff; --card-soft:#f7f8fe;
+    --text:#161a27; --text-2:#3c4560; --muted:#6f7891;
+    --border:#e4e8f4; --border-strong:#d3d9ec;
+    --accent:#4f63ff; --accent-2:#8b5cf6; --accent-soft:rgba(79,99,255,.10);
+    --mg:#c9541f; --mg-soft:rgba(201,84,31,.09); --mg-line:rgba(201,84,31,.28);
+    --mg-solid:#c9541f; --mg-solid-fg:#ffffff; --mg-ring:rgba(201,84,31,.22);
+    --shadow-sm:0 1px 2px rgba(23,32,70,.05);
+    --shadow:0 10px 26px rgba(30,42,90,.08);
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    --bg:#0a0d17; --bg-grad1:#0e1426; --bg-grad2:#120e22;
+    --card:#141a2b; --card-soft:#1a2135;
+    --text:#e9ecf7; --text-2:#c2c9dd; --muted:#8e98b2;
+    --border:#232a40; --border-strong:#2f3855;
+    --accent:#8090ff; --accent-2:#b79cff; --accent-soft:rgba(128,144,255,.14);
+    --mg:#f08a4e; --mg-soft:rgba(240,138,78,.13); --mg-line:rgba(240,138,78,.34);
+    --mg-solid:#e8722f; --mg-solid-fg:#150d06; --mg-ring:rgba(232,114,47,.30);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+    --shadow:0 12px 30px rgba(0,0,0,.42);
+    color-scheme: dark;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; }
+  body {
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1200px 600px at 12% -10%, var(--bg-grad1), transparent 60%),
+               radial-gradient(1000px 500px at 88% 0%, var(--bg-grad2), transparent 55%),
+               var(--bg);
+    color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased;
+    min-height:100vh; transition:background .25s ease, color .25s ease;
+  }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 20px; }
+
+  /* ---------- Site nav (与资源库页保持一致) ---------- */
+  .siteNav { background:var(--card); border-bottom:1px solid var(--border); position:relative; z-index:60; }
+  .siteNavInner { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:54px; flex-wrap:wrap; }
+  .siteNavBrand { display:flex; align-items:center; gap:9px; color:var(--text); text-decoration:none; font-size:14px; font-weight:600; min-width:0; }
+  .siteNavBrand img { width:26px; height:26px; object-fit:contain; display:block; }
+  .siteNavBrand .navLogoOnDark { display:none; }
+  [data-theme="dark"] .siteNavBrand .navLogoOnLight { display:none; }
+  [data-theme="dark"] .siteNavBrand .navLogoOnDark { display:block; }
+  .siteNavLinks { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+  .siteNavLinks a { padding:6px 12px; border-radius:9px; font-size:13px; color:var(--text-2); text-decoration:none; transition:background .18s ease, color .18s ease; }
+  .siteNavLinks a:hover { background:var(--accent-soft); color:var(--accent); }
+  .siteNavLinks a.active { background:var(--mg-soft); color:var(--mg); }
+  .navTheme {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:999px; cursor:pointer;
+    border:1px solid var(--border-strong); background:var(--card-soft); color:var(--text-2); font-size:14px;
+  }
+  .navTheme:hover { color:var(--accent); border-color:var(--accent); }
+  @media (max-width:520px) {
+    .siteNavInner { min-height:auto; padding-top:10px; padding-bottom:10px; }
+    .siteNavBrand { font-size:13px; }
+    .siteNavLinks a { padding:5px 9px; font-size:12px; }
+  }
+
+  /* ---------- 米稿页 ---------- */
+  .mgMain { max-width:960px; padding:38px 20px 56px; }
+
+  .mgHero { text-align:center; margin-bottom:30px; }
+  .mgKicker {
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:12px; color:var(--mg); background:var(--mg-soft);
+    border:1px solid var(--mg-line); border-radius:999px; padding:4px 12px; margin-bottom:16px;
+  }
+  .mgMark { display:inline-flex; align-items:flex-end; gap:2px; height:11px; }
+  .mgMark i { width:3px; border-radius:1px; background:var(--mg); display:block; }
+  .mgMark i:nth-child(1){ height:7px; } .mgMark i:nth-child(2){ height:11px; }
+  .mgMark i:nth-child(3){ height:5px; }
+  .mgHero h1 { margin:0 0 14px; font-size:29px; line-height:1.35; letter-spacing:.2px; font-weight:700; }
+  .mgLead { margin:0 auto 10px; max-width:600px; font-size:14.5px; color:var(--text-2); }
+  .mgPledge { margin:0 auto 24px; max-width:600px; font-size:13.5px; color:var(--muted); }
+  .mgPledge b { color:var(--text); font-weight:600; }
+  .mgCta { display:flex; gap:11px; justify-content:center; flex-wrap:wrap; }
+  .btnMain, .btnGhost {
+    display:inline-flex; align-items:center; gap:7px; text-decoration:none;
+    padding:10px 22px; border-radius:11px; font-size:14px; font-weight:600;
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease, color .16s ease;
+  }
+  .btnMain { background:var(--mg-solid); color:var(--mg-solid-fg); border:1px solid var(--mg-solid); box-shadow:0 6px 16px var(--mg-ring); }
+  .btnMain:hover { transform:translateY(-1px); }
+  .btnGhost { background:var(--card); color:var(--text-2); border:1px solid var(--border-strong); }
+  .btnGhost:hover { border-color:var(--mg); color:var(--mg); }
+  .mgMeta { margin:14px 0 0; font-size:12px; color:var(--muted); }
+
+  .mgFigure { margin:0 0 12px; }
+  .mgFigure a {
+    display:block; border:1px solid var(--border); border-radius:14px; overflow:hidden;
+    background:var(--card-soft); box-shadow:var(--shadow); transition:border-color .15s;
+  }
+  .mgFigure a:hover { border-color:var(--border-strong); }
+  .mgFigure img { display:block; width:100%; height:auto; }
+  /* 暗色下截图本身也是深色界面，靠一条更亮的边把图和背景分开 */
+  [data-theme="dark"] .mgFigure a { border-color:rgba(255,255,255,.16); }
+  .mgCap { margin:0 0 34px; text-align:center; font-size:12.5px; color:var(--muted); }
+
+  .mgSec { margin-bottom:34px; }
+  .mgSecHead { margin:0 0 6px; font-size:18px; font-weight:700; letter-spacing:.2px; }
+  .mgSecSub { margin:0 0 16px; font-size:13.5px; color:var(--muted); }
+
+  .mgGrid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
+  @media (max-width:720px) { .mgGrid3 { grid-template-columns:1fr; } }
+  .mgOut {
+    background:var(--card); border:1px solid var(--border); border-radius:13px;
+    padding:16px 17px; box-shadow:var(--shadow-sm);
+  }
+  .mgOutTag { display:inline-block; font-size:11.5px; font-weight:600; color:var(--mg); background:var(--mg-soft); border-radius:6px; padding:2px 7px; margin-bottom:9px; }
+  .mgOut h3 { margin:0 0 5px; font-size:15px; font-weight:600; }
+  .mgOut p { margin:0; font-size:13px; color:var(--muted); line-height:1.65; }
+
+  .mgPrivacy {
+    background:var(--card); border:1px solid var(--mg-line); border-left:3px solid var(--mg);
+    border-radius:13px; padding:20px 22px; box-shadow:var(--shadow-sm);
+  }
+  .mgPrivacy h2 { margin:0 0 10px; font-size:17px; font-weight:700; }
+  .mgPrivacy p { margin:0 0 9px; font-size:13.5px; color:var(--text-2); }
+  .mgPrivacy p:last-child { margin-bottom:0; }
+  .mgPrivacy code {
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12.5px; background:var(--card-soft); border:1px solid var(--border);
+    border-radius:5px; padding:1px 5px; color:var(--text);
+  }
+
+  .mgRuns { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
+  @media (max-width:720px) { .mgRuns { grid-template-columns:1fr; } }
+  .mgRun {
+    background:var(--card); border:1px solid var(--border); border-radius:13px;
+    padding:16px 17px; box-shadow:var(--shadow-sm); display:flex; flex-direction:column;
+  }
+  .mgRun.pick { border:1.5px solid var(--mg); }
+  .mgRunTop { display:flex; align-items:center; gap:8px; margin-bottom:2px; }
+  .mgRun h3 { margin:0; font-size:15px; font-weight:600; }
+  .mgBadge { font-size:11px; font-weight:600; color:var(--mg); background:var(--mg-soft); border:1px solid var(--mg-line); border-radius:6px; padding:1px 7px; }
+  .mgRunSub { margin:0 0 13px; font-size:12.5px; color:var(--muted); }
+  .mgRows { display:grid; gap:9px; margin:0; padding:0; list-style:none; }
+  .mgRows li { font-size:12.5px; line-height:1.5; }
+  .mgRows .k { display:block; color:var(--muted); font-size:11.5px; margin-bottom:1px; }
+  .mgRows .v { color:var(--text); font-weight:600; }
+
+  .mgSteps { display:flex; gap:9px; flex-wrap:wrap; }
+  .mgStep {
+    flex:1 1 132px; background:var(--card); border:1px solid var(--border);
+    border-radius:11px; padding:13px 14px; box-shadow:var(--shadow-sm);
+  }
+  .mgStepNo {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:20px; height:20px; border-radius:50%; background:var(--mg-solid); color:var(--mg-solid-fg);
+    font-size:11.5px; font-weight:700; margin-bottom:8px;
+  }
+  .mgStep h3 { margin:0 0 3px; font-size:13.5px; font-weight:600; }
+  .mgStep p { margin:0; font-size:12px; color:var(--muted); line-height:1.5; }
+
+  .mgDl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+  @media (max-width:620px) { .mgDl { grid-template-columns:1fr; } }
+  .mgDlCard {
+    background:var(--card); border:1px solid var(--border); border-radius:13px;
+    padding:17px 18px; box-shadow:var(--shadow-sm);
+    display:flex; flex-direction:column; gap:7px;
+    transition:border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .mgDlCard:hover { border-color:var(--mg); transform:translateY(-2px); box-shadow:var(--shadow); }
+  .mgDlCard h3 { margin:0; font-size:14.5px; font-weight:600; }
+  .mgDlCard p { margin:0; font-size:12.5px; color:var(--muted); }
+  .mgDlGo { margin-top:auto; font-size:13px; font-weight:600; color:var(--mg); text-decoration:none; }
+  .mgDlGo:hover { text-decoration:underline; }
+
+  .mgNote {
+    border:1px dashed var(--border-strong); background:var(--card-soft);
+    border-radius:11px; padding:14px 16px; margin-top:16px;
+    font-size:12.5px; color:var(--muted); line-height:1.7;
+  }
+  .mgNote b { color:var(--text-2); font-weight:600; }
+  .mgNote p { margin:0 0 8px; }
+  .mgNote p:last-child { margin-bottom:0; }
+
+  .siteFoot { margin-top:32px; font-size:12px; color:var(--muted); }
+  .siteFoot a { color:var(--accent); }
+</style>
+<script>
+  (function(){
+    var t=null; try{ t=localStorage.getItem('fah-theme'); }catch(e){}
+    if(!t && window.matchMedia) t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+    document.documentElement.setAttribute('data-theme', t||'light');
+  })();
+</script>
+</head>
+<body>
+<nav class="siteNav" aria-label="主导航">
+  <div class="wrap siteNavInner">
+    <a class="siteNavBrand" href="index.html">
+      <img class="navLogoOnLight" src="assets/logo-dark.png" alt="" />
+      <img class="navLogoOnDark" src="assets/logo-light.png" alt="" aria-hidden="true" />
+      <span>米糕的免费信息小站</span>
+    </a>
+    <div class="siteNavLinks">
+      <a href="index.html">免费资源库</a>
+      <a href="migao.html" class="active">米稿</a>
+      <a href="topics.html">精选专题</a>
+      <a href="works.html">我的作品</a>
+      <a href="about.html">关于</a>
+      <a href="changelog.html">更新日志</a>
+      <button class="navTheme" id="navTheme" type="button" title="切换亮色 / 暗色" aria-label="切换亮色 / 暗色">◐</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap mgMain">
+
+  <header class="mgHero">
+    <div class="mgKicker">
+      <span class="mgMark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span data-migao-ver>0.9.7</span> <span data-migao-channel>测试版</span> · Windows
+    </div>
+    <h1>把长篇书稿，变成能直接开录的画本</h1>
+    <p class="mgLead">每句对白标出说话人、演员与性别，段落里带音效提示与配乐建议，同一角色全书一个颜色。</p>
+    <p class="mgPledge">书稿全程留在你自己的电脑上。<b>要不要连云端，由你决定。</b></p>
+    <div class="mgCta">
+      <a class="btnMain" href="#download">下载试用</a>
+      <a class="btnGhost" href="https://github.com/michaeljeancn/migao-sfx-workbench" target="_blank" rel="noopener noreferrer">源码仓库 ↗</a>
+    </div>
+    <p class="mgMeta">解压双击即用 · 不填任何东西也能跑完全书 · 免费开源（Apache 2.0）</p>
+  </header>
+
+  <figure class="mgFigure" id="shot1">
+    <a href="assets/migao/drawbook.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="assets/migao/drawbook.jpg" alt="米稿导出的画本：每章开头先给本章角色清单表，正文对白按角色上色，句前带角色与演员前缀" width="2000" height="1088" loading="lazy" decoding="async" />
+    </a>
+  </figure>
+  <p class="mgCap">画本成品，Word 里原样打开：每章开头先放本章角色清单，正文对白一人一色，句前带【角色-演员-性别】前缀，后面接音效与配乐提示。点图看原尺寸。</p>
+
+  <section class="mgSec">
+    <h2 class="mgSecHead">一本稿子，出三份东西</h2>
+    <p class="mgSecSub">三个岗位各拿一份，都放在原稿同一目录里。</p>
+    <div class="mgGrid3">
+      <article class="mgOut">
+        <span class="mgOutTag">给演员</span>
+        <h3>画本</h3>
+        <p>每章带角色表，对白整句上色，角色标识贴在引号前，叙述不上色。</p>
+      </article>
+      <article class="mgOut">
+        <span class="mgOutTag">给后期</span>
+        <h3>音效标注稿</h3>
+        <p>按场景给音效点，按情绪给配乐标签，附转场与素材检索词。</p>
+      </article>
+      <article class="mgOut">
+        <span class="mgOutTag">给统筹</span>
+        <h3>角色表</h3>
+        <p>性别、称呼、声音演员、首次与最后出场章节，可筛选、可合并分离。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="mgSec">
+    <div class="mgPrivacy">
+      <h2>书稿不出本机</h2>
+      <p>默认走本地模型，书稿一个字节都不出本机，断网也能把一本书跑完。判断与出稿全在本地完成，成品直接写回原稿目录。</p>
+      <p>只有选择云端判断（卡密或自有 Key）时，才会把判定要用的段落片段发出去——规则、角色名册和候选对白，不是整本原稿。你的原稿与成品始终在本地，不会留在任何服务器上。</p>
+      <p>软件免费开源，代码可查、可自行编译：<code>engine/</code> 是判断与出稿的 Python 引擎，<code>shell/</code> 是桌面外壳。</p>
+    </div>
+  </section>
+
+  <section class="mgSec">
+    <h2 class="mgSecHead">三种跑法，任选其一</h2>
+    <p class="mgSecSub">软件本体不挑路。选哪一层，只决定判断质量和书稿去向。</p>
+    <div class="mgRuns">
+      <article class="mgRun pick">
+        <div class="mgRunTop">
+          <h3>米稿卡密</h3>
+          <span class="mgBadge">免费试用中</span>
+        </div>
+        <p class="mgRunSub">我替你调好的云端判断</p>
+        <ul class="mgRows">
+          <li><span class="k">书稿去向</span><span class="v">送云端判断</span></li>
+          <li><span class="k">需要准备</span><span class="v">什么都不用配</span></li>
+          <li><span class="k">判断质量</span><span class="v">多人对手戏最准</span></li>
+          <li><span class="k">适合</span><span class="v">要省事、要质量</span></li>
+        </ul>
+      </article>
+      <article class="mgRun">
+        <div class="mgRunTop"><h3>自有 API Key</h3></div>
+        <p class="mgRunSub">用你习惯的云端模型</p>
+        <ul class="mgRows">
+          <li><span class="k">书稿去向</span><span class="v">送云端判断</span></li>
+          <li><span class="k">需要准备</span><span class="v">一个 Key</span></li>
+          <li><span class="k">判断质量</span><span class="v">不保证</span></li>
+          <li><span class="k">适合</span><span class="v">已有额度或指定厂商</span></li>
+        </ul>
+      </article>
+      <article class="mgRun">
+        <div class="mgRunTop"><h3>本地 4B</h3></div>
+        <p class="mgRunSub">完全免费，完全离线</p>
+        <ul class="mgRows">
+          <li><span class="k">书稿去向</span><span class="v">不出本机</span></li>
+          <li><span class="k">需要准备</span><span class="v">首次需要下载本地小模型</span></li>
+          <li><span class="k">判断质量</span><span class="v">约七成半，需复核</span></li>
+          <li><span class="k">适合</span><span class="v">保密优先、先看结构</span></li>
+        </ul>
+      </article>
+    </div>
+    <div class="mgNote">
+      <p><b>米稿本体</b>：免费开源（Apache 2.0）。软件本身永久免费，绝不收费。下载解压就能用，不填卡密、不填 Key 也能跑完全书，只是判断层会走本地模型或纯规则。</p>
+      <p><b>卡密服务</b>：我替你调好的云端判断，目前处于免费试用期，先跑起来；计费安排会在试用结束前提前告知。卡密请联系我或团队获取。</p>
+    </div>
+  </section>
+
+  <section class="mgSec">
+    <h2 class="mgSecHead">怎么跑</h2>
+    <p class="mgSecSub">界面里的六个工作区对应这条流程，每一步都能回退重跑；改过的地方不会被下一次覆盖。</p>
+    <div class="mgSteps">
+      <div class="mgStep"><span class="mgStepNo">1</span><h3>选原稿</h3><p>txt / md / docx / odt</p></div>
+      <div class="mgStep"><span class="mgStepNo">2</span><h3>样章确认</h3><p>先跑一章看判断口径</p></div>
+      <div class="mgStep"><span class="mgStepNo">3</span><h3>全书分析</h3><p>逐句判说话人与声音点</p></div>
+      <div class="mgStep"><span class="mgStepNo">4</span><h3>角色校对</h3><p>合并、分离、补性别</p></div>
+      <div class="mgStep"><span class="mgStepNo">5</span><h3>出稿</h3><p>三份成品落到原稿目录</p></div>
+    </div>
+  </section>
+
+  <figure class="mgFigure" id="shot2">
+    <a href="assets/migao/cast-page.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="assets/migao/cast-page.jpg" alt="米稿「角色确认」页：一列角色名，可填声音演员、选性别、写小传，并显示出场章数、首次地点与最后出场" width="2000" height="1089" loading="lazy" decoding="async" />
+    </a>
+  </figure>
+  <p class="mgCap">「角色确认」这一页只定「谁是谁」：同一个人的几种叫法归到一个，填演员、选性别、写小传都在表里，改完点一次同步，画本与角色表跟着重写。点图看原尺寸。</p>
+
+  <section class="mgSec" id="download">
+    <h2 class="mgSecHead">下载</h2>
+    <p class="mgSecSub">两个通道内容完全相同，只是取件方式不同：连不上 GitHub 就走网盘。</p>
+    <div class="mgDl">
+      <article class="mgDlCard">
+        <h3>GitHub Releases</h3>
+        <p>海外或可直连 GitHub 时首选，最新发行包与历史版本都在这里。</p>
+        <a class="mgDlGo" href="https://github.com/michaeljeancn/migao-sfx-workbench/releases" target="_blank" rel="noopener noreferrer">前往 Releases ↗</a>
+      </article>
+      <article class="mgDlCard">
+        <h3>夸克网盘</h3>
+        <p>国内直连不稳定时的备用取件方式，包内容与 Releases 一致。无需登录即可转存下载。</p>
+        <a class="mgDlGo" href="https://pan.quark.cn/s/3cee16963636" target="_blank" rel="noopener noreferrer">前往夸克网盘 ↗</a>
+      </article>
+    </div>
+    <div class="mgNote">
+      <p><b>系统要求</b>：Windows 10 / 11 64 位。用本地小模型需要额外磁盘空间，首次使用会下载一次运行时和本地小模型。</p>
+      <p><b>关于版本</b>：当前 <span data-migao-ver>0.9.7</span>（<span data-migao-channel>测试版</span>），功能仍在调整；遇到问题可以直接找我。</p>
+    </div>
+  </section>
+
+  <footer class="siteFoot">米糕声音坊 · 米稿文稿工作台 · <a href="https://github.com/michaeljeancn/migao-sfx-workbench" target="_blank" rel="noopener noreferrer">源码仓库</a> · <a href="about.html">关于</a> · <a href="index.html">返回资源库</a></footer>
+</main>
+
+<script>
+  (function(){
+    var root=document.documentElement, btn=document.getElementById('navTheme');
+    if(btn) btn.addEventListener('click',function(){
+      var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      root.setAttribute('data-theme',next);
+      try{ localStorage.setItem('fah-theme',next); }catch(e){}
+    });
+  })();
+</script>
+</body>
+</html>
