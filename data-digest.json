@@ -1,0 +1,80 @@
+{
+  "buildId": "20270102100342",
+  "generatedAt": "2027-01-02T10:03:42.411Z",
+  "prevBuildId": "20270101100332",
+  "baseline": false,
+  "totals": {
+    "free": 8437,
+    "limited": 104
+  },
+  "delta": {
+    "free": 3,
+    "limited": 0
+  },
+  "newCount": 3,
+  "newItems": [
+    {
+      "id": "ours-4d751032c1cf",
+      "title": "福利：Tal Efronny 免费送出 Agent Synth 模块化音乐制作软件",
+      "brand": "MIDIFAN",
+      "type": "free"
+    },
+    {
+      "id": "ours-df80383d48fc",
+      "title": "福利：Xavier Valdez 免费送出 VoiceCanvas 哼唱转 MIDI 应用",
+      "brand": "MIDIFAN",
+      "type": "free"
+    },
+    {
+      "id": "ours-5ca0dcbcaa64",
+      "title": "福利：Matthew Harvey 免费送出 Natal 天体生成式合成器",
+      "brand": "MIDIFAN",
+      "type": "free"
+    }
+  ],
+  "weeklyNew": 30,
+  "expiringCount": 4,
+  "expiringSoon": [
+    {
+      "id": "ours-179928c5d773",
+      "title": "iZotope Japan is giving away its $99 Trash distortion plugin for FREE",
+      "brand": "Bedroom Producers Blog",
+      "deadline": "2027-01-03",
+      "daysLeft": 1
+    },
+    {
+      "id": "ours-79e9b2fe7be8",
+      "title": "Loopmasters’ FREE Early 90s Ambient Techno sample pack features the TB-303 and Juno-60",
+      "brand": "Bedroom Producers Blog",
+      "deadline": "2027-01-03",
+      "daysLeft": 1
+    },
+    {
+      "id": "soniccouture-hammersmith-free-v3",
+      "title": "Soniccouture Hammersmith Free v3 再次开放：4.8 GB 三角钢琴，领取至 2027 年 1 月 4 日",
+      "brand": "Soniccouture",
+      "deadline": "2027-01-04",
+      "daysLeft": 2
+    },
+    {
+      "id": "ours-3c755b8b67f3",
+      "title": "Soniccouture brings back Hammersmith FREE, its sampled Steinway Model D for Kontakt Player",
+      "brand": "Bedroom Producers Blog",
+      "deadline": "2027-01-04",
+      "daysLeft": 2
+    }
+  ],
+  "categoryMoves": [
+    {
+      "key": "inst",
+      "label": "虚拟乐器",
+      "delta": 2
+    },
+    {
+      "key": "other",
+      "label": "其他",
+      "delta": 1
+    }
+  ],
+  "note": "由 scripts/build-digest.mjs 在每次构建时对比上一版产物自动生成；首次构建或上一版缺失时为 baseline，不显示增量。"
+}
